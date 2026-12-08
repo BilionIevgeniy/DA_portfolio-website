@@ -90,7 +90,7 @@
   justify-content: center;
 
   .laptop-wrapper {
-    max-width: 580px;
+    max-width: 340px;
     width: 100%;
 
     .laptop-img {
@@ -333,6 +333,10 @@
     .laptop-wrapper {
       max-width: 100%;
     }
+  }
+
+  .bg-blur-1 {
+    display: none;
   }
 
   .project-info {
