@@ -19,6 +19,7 @@ export class LanguageService {
       next: () => {
         this.isTranslating.set(false);
         this.currentLang.set(finalLang);
+        document.documentElement.lang = finalLang;
       },
       error: (err) => {
         console.error('❌ Load failed:', err);
