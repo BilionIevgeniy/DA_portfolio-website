@@ -22,17 +22,27 @@ export class ContactForm {
     message: '',
   });
 
+  // The same limits as the backend's SendContactFormDto (my_nest_backend)
+  readonly limits = { name: 100, email: 254, message: 5000 } as const;
+
   contactForm = this.fb.group({
-    name: ['', [Validators.required, Validators.minLength(2)]],
+    name: [
+      '',
+      [Validators.required, Validators.minLength(2), Validators.maxLength(this.limits.name)],
+    ],
     email: [
       '',
       [
         Validators.required,
         Validators.email,
+        Validators.maxLength(this.limits.email),
         Validators.pattern(/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/),
       ],
     ],
-    message: ['', [Validators.required, Validators.minLength(10)]],
+    message: [
+      '',
+      [Validators.required, Validators.minLength(10), Validators.maxLength(this.limits.message)],
+    ],
     privacy: [false, [Validators.requiredTrue]],
   });
 

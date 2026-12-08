@@ -25,7 +25,7 @@
         data-aos-delay="100">
 
         <div class="input-group" [class.error]="isFieldInvalid('name')" [class.success]="isFieldValidSuccess('name')">
-          <input type="text" formControlName="name" placeholder="{{'contact.namePlaceholder' | translate}}">
+          <input type="text" formControlName="name" [attr.maxlength]="limits.name" placeholder="{{'contact.namePlaceholder' | translate}}">
 
           @if (isFieldInvalid('name')) {
           <span class="error-msg">{{"contact.nameError" | translate}}</span>
@@ -33,7 +33,7 @@
         </div>
 
         <div class="input-group" [class.error]="isFieldInvalid('email')" [class.success]="isFieldValidSuccess('email')">
-          <input type="text" formControlName="email" placeholder="{{'contact.emailPlaceholder' | translate}}">
+          <input type="text" formControlName="email" [attr.maxlength]="limits.email" placeholder="{{'contact.emailPlaceholder' | translate}}">
 
           @if (contactForm.get('email')?.touched && contactForm.get('email')?.hasError('required')) {
           <span class="error-msg">{{"contact.emailRequired" | translate}}</span>
@@ -46,7 +46,7 @@
 
         <div class="input-group" [class.error]="isFieldInvalid('message')"
           [class.success]="isFieldValidSuccess('message')">
-          <textarea formControlName="message" placeholder="{{'contact.messagePlaceholder' | translate}}"
+          <textarea formControlName="message" [attr.maxlength]="limits.message" placeholder="{{'contact.messagePlaceholder' | translate}}"
             rows="6"></textarea>
 
           @if (isFieldInvalid('message')) {
