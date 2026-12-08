@@ -164,16 +164,20 @@
   .pagination-dots {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 0;
 
+    // 12px dots with an 8px padding around them: a 28px hit area, the same 28px
+    // between centres as the 16px gap before
     .dot {
+      box-sizing: content-box;
       width: 12px;
       height: 12px;
       border-radius: 50%;
       background-color: v.$color-text-muted;
+      background-clip: content-box;
       border: none;
       cursor: pointer;
-      padding: 0;
+      padding: 8px;
       transition:
         background-color 0.3s ease,
         transform 0.2s ease;

@@ -36,7 +36,13 @@
 
       <div class="pagination-dots">
         @for (slide of testimonials; track $index) {
-        <button class="dot" [class.active]="$index === currentSlide()" (click)="goToSlide($index)">
+        <button
+          class="dot"
+          [class.active]="$index === currentSlide()"
+          [attr.aria-label]="$index + 1 + ' / ' + testimonials.length"
+          [attr.aria-current]="$index === currentSlide()"
+          (click)="goToSlide($index)"
+        >
         </button>
         }
       </div>

@@ -4,7 +4,13 @@
       Ievgen<span class="accent">B</span>
     </a>
 
-    <button class="burger-btn" [class.open]="isMenuOpen()" (click)="toggleMenu()">
+    <button
+      class="burger-btn"
+      [class.open]="isMenuOpen()"
+      (click)="toggleMenu()"
+      aria-label="Menu"
+      [attr.aria-expanded]="isMenuOpen()"
+    >
       <span></span>
       <span></span>
       <span></span>

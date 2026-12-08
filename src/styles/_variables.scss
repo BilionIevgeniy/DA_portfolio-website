@@ -1,6 +1,8 @@
 $color-bg: #141d2f;
 $color-primary: hsla(95, 80%, 51%, 1);
 $color-secondary: hsla(266, 100%, 64%, 1);
+// The secondary purple, light enough for small text (5.4:1 on $color-bg)
+$color-secondary-text: #ad75ff;
 $color-text-main: hsla(0, 0%, 100%, 1);
 $color-text-muted: #9e9ebb;
 $color-card-bg: #161a23;

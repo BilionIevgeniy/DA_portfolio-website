@@ -120,10 +120,12 @@
 
       &:hover {
         background-color: v.$color-primary;
+        color: v.$color-bg;
       }
 
       &.active {
         background-color: v.$color-primary;
+        color: v.$color-bg;
         font-weight: 800;
       }
 
