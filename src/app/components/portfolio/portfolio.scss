@@ -5,6 +5,9 @@
   position: relative;
   width: 100%;
   padding-top: 180px;
+  // Room for the hover shadow of the last row's buttons (0 10px 25px), which
+  // overflow: hidden would cut; the testimonials start 40px higher to keep the gap
+  padding-bottom: 40px;
   display: flex;
   justify-content: center;
   overflow: hidden;

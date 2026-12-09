@@ -3,7 +3,8 @@
 
 .testimonials-section {
   width: 100%;
-  padding-top: 180px;
+  // 40px less than the other sections: the portfolio above ends with 40px of its own
+  padding-top: 140px;
   display: flex;
   justify-content: center;
   position: relative;
@@ -208,7 +209,7 @@
 
 @media (max-width: 1200px) {
   .testimonials-section {
-    padding-top: 140px;
+    padding-top: 100px;
   }
 
   .testimonials-container {
@@ -257,7 +258,7 @@
 
 @include m.tablet {
   .testimonials-section {
-    padding-top: 100px;
+    padding-top: 60px;
   }
 
   .testimonials-container {
@@ -307,7 +308,7 @@
 
 @include m.mobile {
   .testimonials-section {
-    padding-top: 100px;
+    padding-top: 60px;
   }
 
   .testimonials-container {
