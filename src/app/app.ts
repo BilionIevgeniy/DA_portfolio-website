@@ -1,6 +1,7 @@
 import { RouterOutlet } from '@angular/router';
 import { Component, inject, OnInit, afterNextRender } from '@angular/core';
 import { LanguageService } from '@/app/services/language.service';
+import { MailApiService } from '@/app/services/mail-api.service';
 import { Header } from './components/header/header';
 import { Footer } from './components/footer/footer';
 import AOS from 'aos';
@@ -13,6 +14,7 @@ import AOS from 'aos';
 })
 export class App implements OnInit {
   private languageService = inject(LanguageService);
+  private mailApi = inject(MailApiService);
   isTranslating = this.languageService.isTranslating;
 
   constructor() {
@@ -28,5 +30,6 @@ export class App implements OnInit {
 
   ngOnInit(): void {
     this.languageService.setLanguage();
+    this.mailApi.wakeUp();
   }
 }
