@@ -1,12 +1,10 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
-import { provideTranslateService } from '@ngx-translate/core';
-import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 
 import { routes } from './app.routes';
-
-const translationApiUrl = 'https://my-nest-backend-vrot.onrender.com';
+import { StaticTranslateLoader } from './i18n/static-translate-loader';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -22,10 +20,7 @@ export const appConfig: ApplicationConfig = {
     provideTranslateService({
       fallbackLang: 'en',
       lang: 'en',
-      loader: provideTranslateHttpLoader({
-        prefix: `${translationApiUrl}/translations?lang=`,
-        suffix: '&ns=portfolio',
-      }),
+      loader: provideTranslateLoader(StaticTranslateLoader),
     }),
   ],
 };
